@@ -925,11 +925,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: 547d775e-4df3-4eed-8844-02556c59646d
+  cloudProjectId: 7ee6319a-46b2-4677-8e08-cf3aa5c15e34
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: My project (1)
-  organizationId: unity_008679379
+  projectName: ProwGameDevelopment
+  organizationId: unity_007945347
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
