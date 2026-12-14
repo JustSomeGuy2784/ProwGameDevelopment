@@ -1,9 +1,9 @@
 using UnityEngine;
 
+// Put this on any clickable object. It needs a Collider2D (e.g. BoxCollider2D).
 public class Interactable : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-[Header("Basic")]
+    [Header("Basic")]
     public string displayName = "Thing";
     [TextArea] public string examineText = "It's just a thing.";
 
@@ -20,7 +20,10 @@ public class Interactable : MonoBehaviour
     public bool destroyOnSuccess = false;
     public bool consumeItemOnSuccess = true;
 
-    public void Interact()
+    [Header("Door (optional)")]
+    public GameObject targetRoom;      // drag the room this door leads to
+
+    public virtual void Interact()
     {
         // 1. Requires an item?
         if (!string.IsNullOrEmpty(requiredItemId))
@@ -29,8 +32,10 @@ public class Interactable : MonoBehaviour
             {
                 MessageUI.Instance.Show(successText);
                 if (consumeItemOnSuccess) Inventory.Instance.Remove(requiredItemId);
-                if (destroyOnSuccess) Destroy(gameObject);
-                requiredItemId = ""; // now unlocked, later clicks just examine
+                requiredItemId = ""; // now unlocked for good
+
+                if (targetRoom != null) RoomManager.Instance.GoToRoom(targetRoom);
+                else if (destroyOnSuccess) Destroy(gameObject);
             }
             else
             {
@@ -39,7 +44,14 @@ public class Interactable : MonoBehaviour
             return;
         }
 
-        // 2. Pickup?
+        // 2. Door (unlocked)? Go to the next room.
+        if (targetRoom != null)
+        {
+            RoomManager.Instance.GoToRoom(targetRoom);
+            return;
+        }
+
+        // 3. Pickup?
         if (isPickup)
         {
             Inventory.Instance.Add(itemId, icon);
@@ -48,9 +60,7 @@ public class Interactable : MonoBehaviour
             return;
         }
 
-        // 3. Otherwise just examine
+        // 4. Otherwise just examine
         MessageUI.Instance.Show(examineText);
     }
 }
-
-
