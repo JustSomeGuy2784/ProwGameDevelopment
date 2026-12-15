@@ -72,8 +72,7 @@ public class ClickManager : MonoBehaviour
             if (item == null) continue;
 
             // While a close-up is open, only things inside it can be clicked
-            if (CloseUpView.Current != null && CloseUpView.Current.closeUp != null &&
-                !item.transform.IsChildOf(CloseUpView.Current.closeUp.transform))
+            if (CloseUpView.Current != null && !item.transform.IsChildOf(CloseUpView.Current.transform))
                 continue;
 
             // Pick the one drawn in front; if tied, the smaller (more specific) one

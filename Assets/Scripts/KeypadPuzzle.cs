@@ -24,6 +24,26 @@ public class KeypadPuzzle : MonoBehaviour
     string entry = "";
     bool solved;
 
+    void OnEnable()
+    {
+        // Reapply the saved solved/unsolved state whenever this object activates
+        if (solved)
+        {
+            if (unsolvedImage != null) unsolvedImage.SetActive(false);
+            if (solvedImage != null) solvedImage.SetActive(true);
+            if (keypadButtons != null) keypadButtons.SetActive(false);
+            if (enteredText != null) enteredText.gameObject.SetActive(false);
+        }
+        else
+        {
+            if (unsolvedImage != null) unsolvedImage.SetActive(true);
+            if (solvedImage != null) solvedImage.SetActive(false);
+            if (keypadButtons != null) keypadButtons.SetActive(true);
+            if (enteredText != null) enteredText.gameObject.SetActive(true);
+            Refresh();
+        }
+    }
+
     void Start()
     {
         // Only run initial setup if the puzzle hasn't been solved yet
