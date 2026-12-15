@@ -9,11 +9,13 @@ public class CloseUpView : Interactable
 
     [Header("Close-up")]
     public GameObject closeUp;           // the close-up object (leave it UNTICKED in the editor)
+    public GameObject solvedCloseUp;     // optional second close-up object (e.g. Laptop_Close-up_solved)
     public GameObject backButton;        // drag BackButton here
 
     void Start()
     {
         if (closeUp != null) closeUp.SetActive(false);
+        if (solvedCloseUp != null) solvedCloseUp.SetActive(false);
         if (backButton != null) backButton.SetActive(false);
     }
 
@@ -33,6 +35,7 @@ public class CloseUpView : Interactable
     public void Close()
     {
         if (closeUp != null) closeUp.SetActive(false);
+        if (solvedCloseUp != null) solvedCloseUp.SetActive(false);
         if (backButton != null) backButton.SetActive(false);
         if (Current == this || Current != null) Current = null;
         Debug.Log("CloseUpView closed. Current is now: " + (Current == null ? "null" : Current.name));

@@ -145,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 15926193}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.91, y: -0.86, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1532,6 +1532,7 @@ MonoBehaviour:
   consumeItemOnSuccess: 1
   targetRoom: {fileID: 0}
   closeUp: {fileID: 406272600}
+  solvedCloseUp: {fileID: 0}
   backButton: {fileID: 0}
 --- !u!61 &622707026
 BoxCollider2D:
@@ -1815,7 +1816,7 @@ Transform:
   m_GameObject: {fileID: 870821230}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.36, y: -0.04, z: -2.6999998}
+  m_LocalPosition: {x: -0.06, y: 0.1, z: -2.6999998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3897,7 +3898,8 @@ MonoBehaviour:
   consumeItemOnSuccess: 1
   targetRoom: {fileID: 0}
   closeUp: {fileID: 975251068}
-  backButton: {fileID: 0}
+  solvedCloseUp: {fileID: 15926193}
+  backButton: {fileID: 870821230}
 --- !u!61 &1973563017
 BoxCollider2D:
   m_ObjectHideFlags: 0
